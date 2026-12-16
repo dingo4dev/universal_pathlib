@@ -19,14 +19,13 @@ from upath.implementations.cloud import GCSPath
 from upath.implementations.cloud import HfPath
 from upath.implementations.cloud import S3HttpPath
 from upath.implementations.cloud import S3Path
+from upath.implementations.cloud import OSSPath
 from upath.implementations.data import DataPath
 from upath.implementations.ftp import FTPPath
 from upath.implementations.github import GitHubPath
 from upath.implementations.hdfs import HDFSPath
 from upath.implementations.http import HTTPPath
-from upath.implementations.local import FilePath
-from upath.implementations.local import PosixUPath
-from upath.implementations.local import WindowsUPath
+from upath.implementations.local import FilePath, PosixUPath, WindowsUPath
 from upath.implementations.memory import MemoryPath
 from upath.implementations.sftp import SFTPPath
 from upath.implementations.smb import SMBPath
@@ -68,6 +67,7 @@ def check_upath_protocol_literals() -> None:
     assert_type(UPath("a", protocol="s3a"), S3Path)
     assert_type(UPath("a", protocol="s3+http"), S3HttpPath)
     assert_type(UPath("a", protocol="s3+https"), S3HttpPath)
+    assert_type(UPath("a", protocol="oss"), OSSPath)
     assert_type(UPath("a", protocol="az"), AzurePath)
     assert_type(UPath("a", protocol="abfs"), AzurePath)
     assert_type(UPath("a", protocol="abfss"), AzurePath)

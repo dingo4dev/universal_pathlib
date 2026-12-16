@@ -132,6 +132,7 @@ if http_path.exists():
 - :fontawesome-solid-globe: `http:` and `https:` HTTP(S)-based filesystem
 - :fontawesome-solid-server: `hdfs:` Hadoop distributed filesystem
 - :fontawesome-brands-google: `gs:` and `gcs:` Google Cloud Storage _(requires `gcsfs`)_
+- :fontawesome-solid-cloud: `oss:` Alibaba Cloud Object Storage Service _(requires `ossfs`)_
 - :simple-huggingface: `hf:` Hugging Face Hub _(requires `huggingface_hub`)_
 - :fontawesome-solid-atom: `root:` XRootD filesystem _(requires `fsspec-xrootd`)_
 - :fontawesome-brands-aws: `s3:` and `s3a:` AWS S3 _(requires `s3fs`)_

@@ -26,6 +26,7 @@ from upath.types import WritablePath
 from upath.types.storage_options import AzureStorageOptions
 from upath.types.storage_options import GCSStorageOptions
 from upath.types.storage_options import HfStorageOptions
+from upath.types.storage_options import OSSStorageOptions
 from upath.types.storage_options import S3StorageOptions
 
 _WT = TypeVar("_WT", bound="WritablePath")
@@ -35,6 +36,7 @@ __all__ = [
     "GCSPath",
     "S3Path",
     "S3HttpPath",
+    "OSSPath",
     "AzurePath",
     "HfPath",
 ]
@@ -238,6 +240,23 @@ class S3HttpPath(S3Path):
     ) -> AbstractFileSystem:
         fs_cls = get_filesystem_class("s3")
         return fs_cls(**storage_options)
+
+
+class OSSPath(CloudPath):
+    __slots__ = ()
+
+    def __init__(
+        self,
+        *args: JoinablePathLike,
+        protocol: Literal["oss"] | None = None,
+        chain_parser: FSSpecChainParser = DEFAULT_CHAIN_PARSER,
+        **storage_options: Unpack[OSSStorageOptions],
+    ) -> None:
+        super().__init__(
+            *args, protocol=protocol, chain_parser=chain_parser, **storage_options
+        )
+        if not self.drive and len(self.parts) > 1:
+            raise ValueError("non key-like path provided (bucket/container missing)")
 
 
 class AzurePath(CloudPath):

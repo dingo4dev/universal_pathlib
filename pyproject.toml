@@ -57,6 +57,7 @@ dev = [
     "s3fs >=2025.12.0",
     "gcsfs >=2025.12.0",
     "adlfs >=2025.8.0",
+    "ossfs >=2025.5.0",
     "huggingface_hub",
     "webdav4[fsspec]",
     "fsspec-xrootd; sys_platform != 'win32'",  # no xrootd wheels for windows

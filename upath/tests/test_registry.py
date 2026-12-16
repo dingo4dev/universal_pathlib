@@ -36,6 +36,7 @@ IMPLEMENTATIONS = {
     "local",
     "memory",
     "root",
+    "oss",
     "s3",
     "s3a",
     "s3+http",

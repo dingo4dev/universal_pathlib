@@ -837,35 +837,7 @@ class OSSFileSystemFlavour(AbstractFileSystemFlavour):
 
     @classmethod
     def _strip_protocol(cls, path):
-        """Turn path from fully-qualified to file-system-specifi
-        Parameters
-        ----------
-        path : Union[str, List[str]]
-            Input path, like
-            `http://oss-cn-hangzhou.aliyuncs.com/mybucket/myobject`
-            `oss://mybucket/myobject`
-        Examples
-        --------
-        >>> _strip_protocol(
-            "http://oss-cn-hangzhou.aliyuncs.com/mybucket/myobject"
-            )
-        ('/mybucket/myobject')
-        >>> _strip_protocol(
-            "oss://mybucket/myobject"
-            )
-        ('/mybucket/myobject')
-        """
-        if isinstance(path, list):
-            return [cls._strip_protocol(p) for p in path]
-        path_string = stringify_path(path)
-        if path_string.startswith("oss://"):
-            path_string = path_string[5:]
-
-        parser_re = r"https?://(?P<endpoint>oss.+aliyuncs\.com)(?P<path>/.+)"
-        matcher = re.compile(parser_re).match(path_string)
-        if matcher:
-            path_string = matcher["path"]
-        return path_string or cls.root_marker
+        return super()._strip_protocol(path).lstrip("/")
 
 
 class OverlayFileSystemFlavour(AbstractFileSystemFlavour):

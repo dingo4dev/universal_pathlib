@@ -47,6 +47,18 @@ interpreted as the bucket. `str()` and `as_uri()` return the
 
 Google Cloud Storage implementation.
 
+::: upath.implementations.cloud.OSSPath
+    options:
+        heading_level: 3
+        show_root_heading: true
+        show_root_full_path: false
+        members: []
+        show_bases: true
+
+**Protocol:** `oss://`
+
+Alibaba Cloud Object Storage Service implementation (requires `ossfs`).
+
 ::: upath.implementations.cloud.AzurePath
     options:
         heading_level: 3

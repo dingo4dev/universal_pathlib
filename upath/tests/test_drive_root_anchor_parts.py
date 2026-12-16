@@ -10,6 +10,8 @@ DRIVE_ROOT_ANCHOR_TESTS = [
     ("s3://bucket/a", "bucket", "/", "bucket/", ("bucket/", "a")),
     ("gs://bucket", "bucket", "/", "bucket/", ("bucket/",)),
     ("gs://bucket/a", "bucket", "/", "bucket/", ("bucket/", "a")),
+    ("oss://bucket", "bucket", "/", "bucket/", ("bucket/",)),
+    ("oss://bucket/a", "bucket", "/", "bucket/", ("bucket/", "a")),
     ("az://bucket", "bucket", "/", "bucket/", ("bucket/",)),
     ("az://bucket/a", "bucket", "/", "bucket/", ("bucket/", "a")),
     # data

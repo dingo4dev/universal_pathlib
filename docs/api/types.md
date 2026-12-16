@@ -145,6 +145,7 @@ These help ensure correct parameter names and types when configuring different f
         - SimpleCacheStorageOptions
         - GCSStorageOptions
         - S3StorageOptions
+        - OSSStorageOptions
         - AzureStorageOptions
         - DataStorageOptions
         - FTPStorageOptions

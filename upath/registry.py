@@ -57,6 +57,7 @@ if TYPE_CHECKING:
     from upath.implementations.cloud import AzurePath as _AzurePath
     from upath.implementations.cloud import GCSPath as _GCSPath
     from upath.implementations.cloud import HfPath as _HfPath
+    from upath.implementations.cloud import OSSPath as _OSSPath
     from upath.implementations.cloud import S3HttpPath as _S3HttpPath
     from upath.implementations.cloud import S3Path as _S3Path
     from upath.implementations.data import DataPath as _DataPath
@@ -106,6 +107,7 @@ class _Registry(MutableMapping[str, "type[upath.UPath]"]):
         "https": "upath.implementations.http.HTTPPath",
         "memory": "upath.implementations.memory.MemoryPath",
         "root": "upath.implementations.xrootd.XRootDPath",
+        "oss": "upath.implementations.cloud.OSSPath",
         "s3": "upath.implementations.cloud.S3Path",
         "s3a": "upath.implementations.cloud.S3Path",
         "s3+http": "upath.implementations.cloud.S3HttpPath",
@@ -273,6 +275,8 @@ if TYPE_CHECKING:  # noqa: C901
     ) -> type[_S3HttpPath]: ...
     @overload  # noqa: E301
     def get_upath_class(protocol: Literal["gcs", "gs"]) -> type[_GCSPath]: ...
+    @overload
+    def get_upath_class(protocol: Literal["oss"]) -> type[_OSSPath]: ...
     @overload  # noqa: E301
     def get_upath_class(
         protocol: Literal["abfs", "abfss", "adl", "az"],

@@ -653,6 +653,7 @@ Universal Pathlib works with any [fsspec](https://filesystem-spec.readthedocs.io
 | `file://` | Local files | _(built-in)_ |
 | `s3://` | Amazon S3 | `s3fs` |
 | `gs://`, `gcs://` | Google Cloud Storage | `gcsfs` |
+| `oss://` | Alibaba Cloud Object Storage Service | `ossfs` |
 | `az://`, `abfs://` | Azure Blob Storage | `adlfs` |
 | `hf://` | Hugging Face Hub | `huggingface_hub` |
 | `github://` | GitHub | _(built-in)_ |

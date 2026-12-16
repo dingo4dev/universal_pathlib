@@ -22,6 +22,7 @@ __all__ = [
     "SimpleCacheStorageOptions",
     "GCSStorageOptions",
     "S3StorageOptions",
+    "OSSStorageOptions",
     "AzureStorageOptions",
     "HfStorageOptions",
     "DataStorageOptions",
@@ -453,6 +454,17 @@ class S3StorageOptions(_AbstractStorageOptions, total=False):
     # Feature flags
     version_aware: bool
     cache_regions: bool
+
+
+class OSSStorageOptions(_AbstractStorageOptions, total=False):
+    """Storage options for Alibaba Cloud Object Storage Service."""
+
+    endpoint: str | None
+    key: str | None
+    secret: str | None
+    token: str | None
+    default_cache_type: str # fsspec cache type Literal["readahead"]
+    default_block_size: int | None
 
 
 class AzureStorageOptions(_AbstractStorageOptions, total=False):
